@@ -1,20 +1,48 @@
 # LaTeX build artifacts
 *.aux
 *.log
-*.fls
-*.fdb_latexmk
-*.synctex.gz
 *.out
 *.toc
 *.lof
 *.lot
-*.bbl*
-*.bcf*
-*.xml
+*.xdv
+*.synctex.gz
+*.synctex(busy)
+
+# latexmk
+*.fls
+*.fdb_latexmk
+
+# biblatex / biber
+*.bbl
+*.bcf
 *.blg
+*.run.xml
+*-blx.bib
+*-blx.aux
+
+# Files biber/latexmk keep after a failed run (e.g. main.bbl-SAVE-ERROR)
+*-SAVE-ERROR
+
+# acro (abbreviations) and other list/index helpers
+*.acn
+*.acr
+*.alg
+*.ist
+*.idx
+*.ilg
+*.ind
+
+# Beamer
 *.nav
 *.snm
 *.vrb
+
+# TikZ externalization
+*.auxlock
+*.dpth
+*.md5
+*.dep
 
 # OS / editor cruft
 .DS_Store

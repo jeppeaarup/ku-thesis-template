@@ -15,8 +15,8 @@ headheight = 14.5pt % Reserve enough vertical space for the running header
 }
 
 
-\fancyhead[L]{{\small\transparent{0.6}\sffamily\rightmark}}
-\fancyhead[R]{{\small\transparent{0.6}\sffamily\leftmark}}
+\fancyhead[L]{{\small\color{black!60}\sffamily\rightmark}}
+\fancyhead[R]{{\small\color{black!60}\sffamily\leftmark}}
 \fancyfoot[C]{\thepage}
 
 
@@ -51,9 +51,9 @@ headheight = 14.5pt % Reserve enough vertical space for the running header
 % Make tickbox for AI declaration
 \newcommand{\tickbox}[1][]{%
   \ifx\relax#1\relax
-    $\square$%
+    $\mdlgwhtsquare$%
   \else
-    \makebox[0pt][l]{$\square$}\hspace{0.15em}\raisebox{0.1ex}{$\checkmark$}%
+    \makebox[0pt][l]{$\mdlgwhtsquare$}\hspace{0.15em}\raisebox{0.1ex}{$\checkmark$}%
   \fi
 }
 

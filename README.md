@@ -1,21 +1,22 @@
 # ku-thesis-template
 
 ![License](https://img.shields.io/github/license/jeppeaarup/ku-thesis-template)
-![LaTeX](https://img.shields.io/badge/LaTeX-pdfLaTeX-008080?logo=latex&logoColor=white)
+![LaTeX](https://img.shields.io/badge/LaTeX-LuaLaTeX-008080?logo=latex&logoColor=white)
 ![Last commit](https://img.shields.io/github/last-commit/jeppeaarup/ku-thesis-template)
 
-A LaTeX thesis template for the University of Copenhagen (KU), with a title page that follows the KU design guide, IEEE references, an abbreviation list, running headers and an appendix.
+A LaTeX thesis template for the University of Copenhagen (KU), with a title page that follows the KU design guide, Vancouver references, an abbreviation list, running headers and an appendix.
 
 Click the button below to open the template in Overleaf:
 
-[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https://github.com/jeppeaarup/ku-thesis-template/archive/refs/heads/main.zip&snip_name=ku-thesis-template&engine=pdflatex)
+[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https://github.com/jeppeaarup/ku-thesis-template/archive/refs/heads/main.zip&snip_name=ku-thesis-template&engine=lualatex)
 
 ## Features
 
 - KU title page with faculty logo (`ku-titlepage.sty`), configurable text, positions and font sizes
 - Front matter: AI declaration, abstract, preface, table of contents, list of abbreviations
 - Running headers that show the current section, or the name of the part in the front matter, references and appendix
-- IEEE-style numbered references with `biblatex` and `biber`
+- Vancouver-style numbered references with `biblatex` and `biber`
+- OpenType fonts with LuaLaTeX: XCharter for text, TeX Gyre Heros for headings, XCharter Math for math
 - Abbreviations with first-use expansion and an automatic list (`acro`)
 - Cross-references with `cleveref`, and clickable links in KU red
 - Appendix with lettered sections (A, B, ...)
@@ -26,7 +27,8 @@ Click the button below to open the template in Overleaf:
 | Path | Content |
 |---|---|
 | `main.tex` | Main file: defines the order of the document |
-| `config/` | Settings: `preamble.tex` (packages), `layout.tex` (margins, headers), `fonts.tex` (headings), `references.tex` (bibliography, links), `acronyms.tex` (abbreviations) |
+| `latexmkrc` | Build settings for `latexmk` (LuaLaTeX and biber) |
+| `config/` | Settings: `preamble.tex` (packages and fonts), `layout.tex` (margins, headers), `fonts.tex` (headings), `references.tex` (bibliography, links), `acronyms.tex` (abbreviations), `figures.tex` (figure settings), `custom-commands.tex` (your own commands) |
 | `frontmatter/` | Title page, AI declaration, abstract, preface, abbreviations |
 | `chapters/` | Main text and appendix |
 | `figures/` | Your images |
@@ -48,11 +50,29 @@ Click the button below to open the template in Overleaf:
 
 ## Building
 
-The template uses pdfLaTeX and `biber`. The simplest way to build is:
+The template requires **LuaLaTeX** (it does not build with pdfLaTeX) and uses `biber` for the bibliography. The simplest way to build is:
 
-    latexmk -pdf main.tex
+    latexmk main.tex
 
-If you compile manually, run pdfLaTeX, then `biber main`, then pdfLaTeX twice more. Run LaTeX twice after changing abbreviations.
+The included `latexmkrc` selects LuaLaTeX and biber, so this is the same as `latexmk -lualatex main.tex`. Editors that read the `% !TEX program = lualatex` line at the top of `main.tex` (such as TeXstudio, TeXShop and LaTeX Workshop in VS Code) pick LuaLaTeX automatically. In Overleaf, set *Menu → Compiler* to LuaLaTeX if it is not already selected.
+
+If you compile manually, run LuaLaTeX, then `biber main`, then LuaLaTeX twice more. Run LaTeX twice after changing abbreviations.
+
+**Unicode input.** Save all `.tex` and `.bib` files as UTF-8 (the default in most editors). You can then type Unicode characters such as µ, α and ° directly, both in text and in math.
+
+## Fonts
+
+| Use | Font | Set in |
+|---|---|---|
+| Body text | XCharter | `\setmainfont` in `config/preamble.tex` |
+| Headings and table of contents title | TeX Gyre Heros | `\setsansfont`, used by `\sffamily` in `config/fonts.tex` |
+| Math | XCharter Math | `\setmathfont` in `config/preamble.tex` |
+
+The fonts are OpenType fonts loaded by name with `fontspec` and `unicode-math`. They are part of a full TeX Live or MiKTeX installation. Otherwise install these packages: `xcharter`, `xcharter-math` and `tex-gyre`.
+
+Because the fonts are loaded by name, LuaLaTeX looks them up in its font name database. If you get a "font not found" error after installing the fonts, update the database once and compile again:
+
+    luaotfload-tool --update
 
 ## Quick reference
 
@@ -73,7 +93,7 @@ If you compile manually, run pdfLaTeX, then `biber main`, then pdfLaTeX twice mo
 
 ## Requirements
 
-A recent TeX distribution (TeX Live or MiKTeX) with `biber` and these packages: `biblatex`, `acro`, `cleveref`, `hyperref`, `titlesec`, `tocloft`, `fancyhdr`, `geometry`, `babel`, `csquotes`, `xcolor` and the TeX Gyre fonts. They are included in a full installation.
+A recent TeX distribution (TeX Live or MiKTeX) with LuaLaTeX, `biber` and these packages: `fontspec`, `unicode-math`, `xcharter`, `xcharter-math`, `tex-gyre`, `microtype`, `biblatex`, `biblatex-vancouver`, `acro`, `cleveref`, `hyperref`, `titlesec`, `tocloft`, `fancyhdr`, `geometry`, `babel`, `csquotes`, `xcolor`, `siunitx`, `chemfig`, `mhchem`, `pgf` (TikZ), `forest` and `import`. They are included in a full installation. MiKTeX installs missing packages on the fly if that is enabled.
 
 ## License
 

@@ -1,3 +1,7 @@
+% --- Colours ---
+% Loaded first so its options apply even if another package also loads it
+\usepackage[dvipsnames]{xcolor} % Colours
+
 % --- Page layout ---
 \usepackage{geometry} % For customizing page layout
 \usepackage{fancyhdr} % Headers, footers, page number etc.
@@ -6,51 +10,51 @@
 % --- Figures and tables ---
 \usepackage{graphicx} % Required for inserting images
 \usepackage{subcaption} % For subfigures
-\usepackage{tabularx} % For customizing tables
 \usepackage{booktabs} % For better table lines
-
+\usepackage{tikz}
+\usepackage{import}
+\usepackage{forest}
 
 % --- Math ---
-\usepackage{amsmath} % For math stuff
-\usepackage{amssymb} % For math symbols
-\usepackage{bm} % For bold math symbols
-
+\usepackage{amsmath} % For math stuff (must load before unicode-math)
 
 % --- Fonts ---
-\usepackage[T1]{fontenc} % For font encoding
-\usepackage{tgpagella}
-\usepackage{tgheros}
-\usepackage[sc]{mathpazo}
+\usepackage{unicode-math} % Unicode fonts for LuaLaTeX (also loads fontspec)
+\setmainfont{XCharter} % Text
+\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase] % Headings
+\setmathfont{XCharter Math} % Math
+\usepackage{microtype} % Finer spacing for more even justified text
 
+% --- Language ---
+\usepackage[english]{babel} % English hyphenation and auto-generated words
+\usepackage{csquotes}       % Language-aware quotation marks
 
 % --- Heading & TOC styling ---
 \usepackage{titlesec} % For setting fonts/sizes on headings
 \usepackage{tocloft} % For setting fonts/sizes on TOC headings
 
-
-% --- Citing and referencing ---
-\usepackage[style=ieee]{biblatex} % IEEE style: numbered [1], ordered by first citation
-\usepackage{appendix} % For setting up appendix titles
-\usepackage{hyperref} % Hyperrefs in TOC, cites, refs etc.
-\usepackage[nameinlink, noabbrev]{cleveref} % For better crossrefs
-
-
 % --- Text layout ---
 \usepackage{setspace} % For setting line spacing
 \usepackage{enumitem} % For customizing lists
-\usepackage[english]{babel} % English hyphenation and auto-generated words
-\usepackage{csquotes}       % Language-aware quotation marks
-
 
 % --- Misc packages ---
 \usepackage[style=ddmmyyyy]{datetime2} % Generates todays date
-\usepackage{lipsum} % Generates lorem ipsum tex
-\usepackage{transparent} % For transparent text effects
+\usepackage{lipsum} % Generates lorem ipsum text (placeholders in abstract/preface)
 \usepackage{acro} % Abbreviations with first-use expansion and a list
-\usepackage[dvipsnames]{xcolor} % Colours
+\usepackage{siunitx} % For SI units
+\usepackage{chemfig} % For drawing chemical structures
+\usepackage[version=4]{mhchem} % For chemical equations
 
+% --- Citing and referencing ---
+\usepackage[style=vancouver]{biblatex}
+\usepackage{appendix} % For setting up appendix titles
+% hyperref goes after (almost) everything else, cleveref directly after it
+\usepackage{hyperref} % Hyperrefs in TOC, cites, refs etc.
+\usepackage[nameinlink, capitalise, noabbrev]{cleveref} % For better crossrefs
 
 % --- Settings in external files ---
-\input{config/fonts.tex} % Headers, TOC etc.
-\input{config/layout.tex} % Page layout, lists etc.
-\input{config/references.tex} % Cite, acronyms, reference, hyperref, etc. 
+\input{config/fonts.tex}
+\input{config/layout.tex}
+\input{config/references.tex}
+\input{config/figures.tex}
+\input{config/custom-commands.tex}
